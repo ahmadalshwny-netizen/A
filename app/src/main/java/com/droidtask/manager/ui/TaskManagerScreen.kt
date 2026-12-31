@@ -533,4 +533,32 @@ fun TermuxTab(onRunCommand: (String, Boolean) -> Unit) {
                     }
                     Button(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = { onRunCommand("watch -n 1 'ip -4 addr; echo ---; ss -tunap'", false
+                        onClick = { onRunCommand("watch -n 1 'ip -4 addr; echo ---; ss -tunap'", false) }
+                    ) {
+                        Text("مراقبة الشبكة والمنافذ لحظياً في Termux")
+                    }
+                }
+            }
+        }
+
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = WinCardBg), modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("أمر مخصص إلى Termux", color = Color.White, fontWeight = FontWeight.Bold)
+                    OutlinedTextField(
+                        value = customCmd,
+                        onValueChange = { customCmd = it },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Button(onClick = { onRunCommand(customCmd, false) }) {
+                        Text("تنفيذ في Termux")
+                    }
+                }
+            }
+        }
+    }
+}
